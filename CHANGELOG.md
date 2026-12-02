@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.27.0] - 2026-12-02
+
+### Added
+- MCP server for AI agents (module `jeap-deploymentlog-mcp`) at `/jme-deploymentlog-service/mcp`, with the read-only
+  tools `get_deployed_version`, `get_components` and `find_deployments`. The MCP endpoint requires no
+  authentication; the REST API keeps its basic authentication.
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-deploymentlog-service-instance**: 16.31.0 → 16.32.0 (minor)
+
 ## [13.26.0] - 2026-12-01
 
 ### Dependencies

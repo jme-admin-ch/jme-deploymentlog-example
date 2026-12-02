@@ -1,8 +1,8 @@
 publiccodeYmlVersion: 0.5.0
 name: jme-deploymentlog-example
 applicationSuite: JME
-softwareVersion: 13.26.0
-releaseDate: 2026-12-01
+softwareVersion: 13.27.0
+releaseDate: 2026-12-02
 url: "https://github.com/jme-admin-ch/jme-deploymentlog-example.git"
 landingURL: "https://github.com/jme-admin-ch/jme"
 platforms:
@@ -24,6 +24,7 @@ description:
       quickly get started and leverage the full capabilities of the service.
     features:
       - Demonstrates instantiation and configuration of the DeploymentLog Service and its features
+      - Demonstrates the MCP server that lets AI agents read the deployed versions and search the deployments
 legal:
   license: Apache-2.0
 maintenance:

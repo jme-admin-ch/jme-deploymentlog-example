@@ -13,11 +13,14 @@ which artifact was used — used to answer "what is running where" questions. Th
 needed to run such a service:
 
 - Depending on `jeap-deploymentlog-service-instance` to get the deployment-log REST API and persistence out of the box.
+- Adding the optional `jeap-deploymentlog-mcp` module to offer an [MCP](https://modelcontextprotocol.io) server, so
+  AI agents can read the deployed versions and search the deployment history (see [MCP server](#mcp-server)).
 - `application.yml` configuring the service name, database schema, and enabling Swagger.
 - A PostgreSQL database provisioned via `docker/docker-compose.yml`.
 - An integration test (`DeploymentLogExampleIT`) that starts the service and exercises its API end to end:
   registering a new deployment via `PUT /api/deployment/{id}` (with basic-auth `write` credentials), then reading
-  it back via `GET /api/deployment/{id}` (with basic-auth `read` credentials).
+  it back via `GET /api/deployment/{id}` (with basic-auth `read` credentials) and via the MCP tool
+  `find_deployments`.
 
 ## Changes
 
@@ -67,6 +70,28 @@ Once the application is running, open the Swagger UI at
 to explore the deployment-log API — registering a deployment (`PUT /api/deployment/{id}`) requires basic-auth
 credentials with a `write` role, reading one back (`GET /api/deployment/{id}`) requires a `read` role. See
 `DeploymentLogExampleIT` for a runnable end-to-end example of both calls.
+
+## MCP server
+
+The dependency on `jeap-deploymentlog-mcp` is all it takes: the service then also offers a Streamable HTTP MCP
+server at `http://localhost:8080/jme-deploymentlog-service/mcp` with the read-only tools `get_deployed_version`,
+`get_components` and `find_deployments`. The MCP endpoint is open, it requires no authentication; the REST API keeps
+its basic authentication.
+
+Connect an MCP client to the running service, for example:
+
+```shell
+# Claude Code
+claude mcp add --transport http deploymentlog http://localhost:8080/jme-deploymentlog-service/mcp
+
+# GitHub Copilot CLI
+copilot mcp add --transport http deploymentlog http://localhost:8080/jme-deploymentlog-service/mcp
+```
+
+Then ask the agent e.g. which versions are deployed on `DEV`, after registering a deployment as described above. The
+tools, their parameters and the operating limits are described in the
+[MCP server documentation](https://github.com/jeap-admin-ch/jeap-deploymentlog-service/blob/master/docs/mcp.md) of
+the DeploymentLog service.
 
 ## Profiles
 
