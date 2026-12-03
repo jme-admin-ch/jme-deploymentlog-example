@@ -51,7 +51,34 @@ class DeploymentLogExampleIT extends BootServiceSpringIntegrationTestBase {
     void mcpServer_findsTheRegisteredDeployment_withoutAuthentication() {
         String deploymentId = registerDeployment();
 
-        // A tool call as an AI agent sends it: JSON-RPC over the Streamable HTTP MCP endpoint, without credentials
+        JsonPath deployments = callMcpTool("find_deployments", """
+                {"systemName": "%s"}""".formatted(TEST_SYSTEM_NAME));
+
+        assertThat(deployments.getString("filters.systemName")).isEqualTo(TEST_SYSTEM_NAME);
+        assertThat(deployments.getList("items.deploymentId", String.class)).contains(deploymentId);
+    }
+
+    @Test
+    void mcpServer_listsTheSystemsAndTheComponentsOfASystem_withoutAuthentication() {
+        String deploymentId = registerDeployment();
+        completeDeployment(deploymentId);
+
+        JsonPath systems = callMcpTool("get_systems", "{}");
+        assertThat(systems.getInt("items.find { it.name == '%s' }.deployedComponents.DEV".formatted(TEST_SYSTEM_NAME)))
+                .isEqualTo(1);
+
+        JsonPath components = callMcpTool("get_components", """
+                {"systemName": "%s"}""".formatted(TEST_SYSTEM_NAME));
+        assertThat(components.getString("filters.systemName")).isEqualTo(TEST_SYSTEM_NAME);
+        assertThat(components.getList("items.componentName", String.class)).containsExactly("TestComponent");
+        assertThat(components.getString("items[0].version")).isEqualTo("1.2.70-5");
+    }
+
+    /**
+     * A tool call as an AI agent sends it: JSON-RPC over the Streamable HTTP MCP endpoint, without credentials.
+     * Returns the tool result, which the server sends as JSON text.
+     */
+    private static JsonPath callMcpTool(String tool, String arguments) {
         JsonPath response = given()
                 .baseUri(SERVICE_BASE_URL)
                 .contentType(ContentType.JSON)
@@ -62,11 +89,11 @@ class DeploymentLogExampleIT extends BootServiceSpringIntegrationTestBase {
                             "id": 1,
                             "method": "tools/call",
                             "params": {
-                                "name": "find_deployments",
-                                "arguments": {"systemName": "%s"}
+                                "name": "%s",
+                                "arguments": %s
                             }
                         }
-                        """.formatted(TEST_SYSTEM_NAME))
+                        """.formatted(tool, arguments))
                 .when()
                 .post("/mcp")
                 .then()
@@ -74,9 +101,20 @@ class DeploymentLogExampleIT extends BootServiceSpringIntegrationTestBase {
                 .extract().jsonPath();
 
         assertThat(response.getBoolean("result.isError")).isFalse();
-        assertThat(response.getString("result.content[0].text"))
-                .contains(TEST_SYSTEM_NAME)
-                .contains(deploymentId);
+        return JsonPath.from(response.getString("result.content[0].text"));
+    }
+
+    private static void completeDeployment(String deploymentId) {
+        given()
+                .baseUri(SERVICE_BASE_URL)
+                .auth().preemptive().basic("write", "secret")
+                .contentType(ContentType.JSON)
+                .body("""
+                        {"state": "SUCCESS", "timestamp": "2025-01-05T06:09:53.627Z"}""")
+                .when()
+                .put("/api/deployment/" + deploymentId + "/state")
+                .then()
+                .statusCode(HttpStatus.OK.value());
     }
 
     private static String registerDeployment() {

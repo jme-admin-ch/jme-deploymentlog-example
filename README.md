@@ -19,8 +19,8 @@ needed to run such a service:
 - A PostgreSQL database provisioned via `docker/docker-compose.yml`.
 - An integration test (`DeploymentLogExampleIT`) that starts the service and exercises its API end to end:
   registering a new deployment via `PUT /api/deployment/{id}` (with basic-auth `write` credentials), then reading
-  it back via `GET /api/deployment/{id}` (with basic-auth `read` credentials) and via the MCP tool
-  `find_deployments`.
+  it back via `GET /api/deployment/{id}` (with basic-auth `read` credentials) and via the MCP tools
+  `find_deployments`, `get_systems` and `get_components`.
 
 ## Changes
 
@@ -74,9 +74,9 @@ credentials with a `write` role, reading one back (`GET /api/deployment/{id}`) r
 ## MCP server
 
 The dependency on `jeap-deploymentlog-mcp` is all it takes: the service then also offers a Streamable HTTP MCP
-server at `http://localhost:8080/jme-deploymentlog-service/mcp` with the read-only tools `get_deployed_version`,
-`get_components` and `find_deployments`. The MCP endpoint is open, it requires no authentication; the REST API keeps
-its basic authentication.
+server at `http://localhost:8080/jme-deploymentlog-service/mcp` with the read-only tools `get_systems`,
+`get_components` (the components of one system), `get_deployed_version` and `find_deployments`. The MCP endpoint is
+open, it requires no authentication; the REST API keeps its basic authentication.
 
 Connect an MCP client to the running service, for example:
 
@@ -88,7 +88,8 @@ claude mcp add --transport http deploymentlog http://localhost:8080/jme-deployme
 copilot mcp add --transport http deploymentlog http://localhost:8080/jme-deploymentlog-service/mcp
 ```
 
-Then ask the agent e.g. which versions are deployed on `DEV`, after registering a deployment as described above. The
+Then ask the agent e.g. which versions of a system are deployed on `DEV`, after registering a deployment as described
+above. The
 tools, their parameters and the operating limits are described in the
 [MCP server documentation](https://github.com/jeap-admin-ch/jeap-deploymentlog-service/blob/master/docs/mcp.md) of
 the DeploymentLog service.
