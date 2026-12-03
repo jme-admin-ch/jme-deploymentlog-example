@@ -33,7 +33,7 @@
     </parent>
 
     <artifactId>jme-deploymentlog-example</artifactId>
-    <version>13.29.0-SNAPSHOT</version>
+    <version>13.29.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <properties>

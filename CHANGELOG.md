@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.29.1] - 2026-12-03
+
+### Fixed
+- The README's Changes section is now at the end, so the documentation site no longer cuts off the MCP server
+  section and its link from the introduction resolves.
+
 ## [13.29.0] - 2026-12-03
 
 ### Changed
