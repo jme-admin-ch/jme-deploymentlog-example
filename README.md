@@ -22,11 +22,6 @@ needed to run such a service:
   it back via `GET /api/deployment/{id}` (with basic-auth `read` credentials) and via the MCP tools
   `find_deployments`, `get_systems` and `get_components`.
 
-## Changes
-
-This library is versioned using [Semantic Versioning](http://semver.org/) and all changes are documented in
-[CHANGELOG.md](./CHANGELOG.md) following the format defined in [Keep a Changelog](http://keepachangelog.com/).
-
 ## Prerequisites
 
 To use this project, ensure you have the following installed:
@@ -97,6 +92,11 @@ the DeploymentLog service.
 ## Profiles
 
 * **application-local:** Contains all configurations for running the application locally.
+
+## Changes
+
+This library is versioned using [Semantic Versioning](http://semver.org/) and all changes are documented in
+[CHANGELOG.md](./CHANGELOG.md) following the format defined in [Keep a Changelog](http://keepachangelog.com/).
 
 ## Note
 
