@@ -58,6 +58,11 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path-gpath</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>ch.admin.bit.jeap.jme</groupId>
             <artifactId>jme-spring-boot-integration-test</artifactId>
             <version>${jme-spring-boot-integration-test.version}</version>
