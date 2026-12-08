@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [16.0.0] - 2026-12-07
+
+### Changed
+- **Breaking:** multi-module project: the service moved to `jme-deploymentlog-service`, the integration tests to
+  `jme-deploymentlog-test`; the new `jme-deploymentlog-auth-scs` is an OAuth mock server issuing the docs API tokens.
+- Configured the OAuth2 resource server (`system-name`, issuer) and `jeap.mcp.security.resource-uri`, as
+  jeap-deploymentlog-service 18 requires them.
+
+### Added
+- `DeploymentLogExampleDocIT`, reading the new docs API with a token carrying `jme_@deployment-documentation_#read`.
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-deploymentlog-web**, **jeap-deploymentlog-mcp**: 17.1.0 → 18.0.0 (major), instead of
+  the parent `jeap-deploymentlog-service-instance`
+- **ch.admin.bit.jeap:jeap-oauth-mock-server**: 12.0.0 (added)
+
 ## [15.2.0] - 2026-12-07
 
 ### Dependencies

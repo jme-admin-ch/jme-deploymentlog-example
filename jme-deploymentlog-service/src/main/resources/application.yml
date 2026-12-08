@@ -27,7 +27,11 @@ server:
     context-path: /${spring.application.name}
 
 jeap:
-
+  security:
+    oauth2:
+      resourceserver:
+        # The docs API (/docs-api) requires the role jme_@deployment-documentation_#read
+        system-name: "jme"
   swagger:
     status: OPEN
   web:

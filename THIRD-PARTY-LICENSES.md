@@ -14,6 +14,7 @@ Apache License Version 2.0
  * ch.admin.bit.jeap:jeap-deploymentlog-mcp - [ch.admin.bit.jeap:jeap-deploymentlog-mcp](https://github.com/jeap-admin-ch/jeap-deploymentlog-service/tree/main/jeap-deploymentlog-mcp)
  * ch.admin.bit.jeap:jeap-deploymentlog-persistence - [ch.admin.bit.jeap:jeap-deploymentlog-persistence](https://github.com/jeap-admin-ch/jeap-deploymentlog-service/tree/main/jeap-deploymentlog-persistence)
  * ch.admin.bit.jeap:jeap-deploymentlog-web - [ch.admin.bit.jeap:jeap-deploymentlog-web](https://github.com/jeap-admin-ch/jeap-deploymentlog-service/tree/main/jeap-deploymentlog-web)
+ * ch.admin.bit.jeap:jeap-oauth-mock-server - [ch.admin.bit.jeap:jeap-oauth-mock-server](https://github.com/jeap-admin-ch/jeap-oauth-mock-server/tree/main/jeap-oauth-mock-server)
  * ch.admin.bit.jeap:jeap-reaction-observer-header-starter - [ch.admin.bit.jeap:jeap-reaction-observer-header-starter](https://github.com/jeap-admin-ch/jeap-reaction-observer/tree/main/jeap-reaction-observer-header-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-application-starter - [ch.admin.bit.jeap:jeap-spring-boot-application-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-application-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-logging-starter - [ch.admin.bit.jeap:jeap-spring-boot-logging-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-logging-starter)
@@ -25,6 +26,7 @@ Apache License Version 2.0
  * ch.admin.bit.jeap:jeap-spring-boot-swagger - [ch.admin.bit.jeap:jeap-spring-boot-swagger](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-swagger)
  * ch.admin.bit.jeap:jeap-spring-boot-swagger-starter - [ch.admin.bit.jeap:jeap-spring-boot-swagger-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-swagger-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-tx - [ch.admin.bit.jeap:jeap-spring-boot-tx](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-tx)
+ * ch.admin.bit.jeap:jeap-spring-boot-web-config-starter - [ch.admin.bit.jeap:jeap-spring-boot-web-config-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-web-config-starter)
  * ch.admin.bit.jeap.jme:jme-spring-boot-integration-test - [ch.admin.bit.jeap.jme:jme-spring-boot-integration-test](https://github.com/jme-admin-ch/jme-integration-test/tree/main/jme-spring-boot-integration-test)
  * Internet Time Utility - [com.ethlo.time:itu](https://github.com/ethlo/itu)
  * ClassMate - [com.fasterxml:classmate](https://github.com/FasterXML/java-classmate)
@@ -83,10 +85,10 @@ Apache License Version 2.0
  * Prometheus Metrics Exposition Text Formats - [io.prometheus:prometheus-metrics-exposition-textformats](http://github.com/prometheus/client_java/client_java/prometheus-metrics-exposition-textformats)
  * Prometheus Metrics Model - [io.prometheus:prometheus-metrics-model](http://github.com/prometheus/client_java/client_java/prometheus-metrics-model)
  * Prometheus Metrics Tracer Common - [io.prometheus:prometheus-metrics-tracer-common](http://github.com/prometheus/client_java/client_java/prometheus-metrics-tracer/prometheus-metrics-tracer-common)
- * json-path - [io.rest-assured:json-path](https://rest-assured.io/)
+ * http-client-jdk - [io.rest-assured:http-client-jdk](https://rest-assured.io/)
+ * json-path-gpath - [io.rest-assured:json-path-gpath](https://rest-assured.io/)
  * REST Assured - [io.rest-assured:rest-assured](https://rest-assured.io/)
  * rest-assured-common - [io.rest-assured:rest-assured-common](https://rest-assured.io/)
- * xml-path - [io.rest-assured:xml-path](https://rest-assured.io/xml-path/)
  * swagger-annotations - [io.swagger.core.v3:swagger-annotations](https://github.com/swagger-api/swagger-core/modules/swagger-annotations)
  * swagger-annotations-jakarta - [io.swagger.core.v3:swagger-annotations-jakarta](https://github.com/swagger-api/swagger-core/modules/swagger-annotations-jakarta)
  * swagger-core - [io.swagger.core.v3:swagger-core](https://github.com/swagger-api/swagger-core/modules/swagger-core)
@@ -106,7 +108,6 @@ Apache License Version 2.0
  * Apache Commons Lang - [org.apache.commons:commons-lang3](https://commons.apache.org/proper/commons-lang/)
  * Apache Groovy - [org.apache.groovy:groovy](https://groovy-lang.org)
  * Apache Groovy - [org.apache.groovy:groovy-json](https://groovy-lang.org)
- * Apache Groovy - [org.apache.groovy:groovy-xml](https://groovy-lang.org)
  * Apache HttpClient - [org.apache.httpcomponents:httpclient](http://hc.apache.org/httpcomponents-client-ga)
  * Apache HttpCore - [org.apache.httpcomponents:httpcore](http://hc.apache.org/httpcomponents-core-ga)
  * Apache HttpClient Mime - [org.apache.httpcomponents:httpmime](http://hc.apache.org/httpcomponents-client-ga)
@@ -223,6 +224,7 @@ Apache License Version 2.0
  * spring-security-config - [org.springframework.security:spring-security-config](https://spring.io/projects/spring-security)
  * spring-security-core - [org.springframework.security:spring-security-core](https://spring.io/projects/spring-security)
  * spring-security-crypto - [org.springframework.security:spring-security-crypto](https://spring.io/projects/spring-security)
+ * spring-security-oauth2-authorization-server - [org.springframework.security:spring-security-oauth2-authorization-server](https://spring.io/projects/spring-security)
  * spring-security-oauth2-client - [org.springframework.security:spring-security-oauth2-client](https://spring.io/projects/spring-security)
  * spring-security-oauth2-core - [org.springframework.security:spring-security-oauth2-core](https://spring.io/projects/spring-security)
  * spring-security-oauth2-jose - [org.springframework.security:spring-security-oauth2-jose](https://spring.io/projects/spring-security)
@@ -256,6 +258,13 @@ BSD licence
 
  * ANTLR 3 Runtime - [org.antlr:antlr-runtime](http://www.antlr.org)
 
+Bouncy Castle Licence
+-------------------------------
+
+ * Bouncy Castle PKIX, CMS, EAC, TSP, PKCS, OCSP, CMP, and CRMF APIs - [org.bouncycastle:bcpkix-jdk18on](https://www.bouncycastle.org/download/bouncy-castle-java/)
+ * Bouncy Castle Provider - [org.bouncycastle:bcprov-jdk18on](https://www.bouncycastle.org/download/bouncy-castle-java/)
+ * Bouncy Castle ASN.1 Extension and Utility APIs - [org.bouncycastle:bcutil-jdk18on](https://www.bouncycastle.org/download/bouncy-castle-java/)
+
 EPL-2.0
 -------------------------------
 
@@ -279,6 +288,7 @@ Eclipse Public License v2.0
 
  * Jakarta Annotations API - [jakarta.annotation:jakarta.annotation-api](https://projects.eclipse.org/projects/ee4j.ca)
  * Jakarta Persistence API - [jakarta.persistence:jakarta.persistence-api](https://github.com/jakartaee/persistence)
+ * Jakarta Servlet - [jakarta.servlet:jakarta.servlet-api](https://projects.eclipse.org/projects/ee4j.servlet)
  * jakarta.transaction API - [jakarta.transaction:jakarta.transaction-api](https://projects.eclipse.org/projects/ee4j.jta)
  * AspectJ Weaver - [org.aspectj:aspectjweaver](https://www.eclipse.org/aspectj/)
  * JUnit Jupiter (Aggregator) - [org.junit.jupiter:junit-jupiter](https://junit.org/)
@@ -292,6 +302,7 @@ GNU General Public License, version 2 (GPL2), with the classpath exception
 -------------------------------
 
  * Jakarta Annotations API - [jakarta.annotation:jakarta.annotation-api](https://projects.eclipse.org/projects/ee4j.ca)
+ * Jakarta Servlet - [jakarta.servlet:jakarta.servlet-api](https://projects.eclipse.org/projects/ee4j.servlet)
  * jakarta.transaction API - [jakarta.transaction:jakarta.transaction-api](https://projects.eclipse.org/projects/ee4j.jta)
 
 LGPL-2.1-only

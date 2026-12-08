@@ -5,6 +5,17 @@ spring:
     password: secret
 
 jeap:
+  security:
+    oauth2:
+      resourceserver:
+        authorization-server:
+          # The OAuth mock server of jme-deploymentlog-auth-scs
+          issuer: "http://localhost:8081/default-oauth-mock-server"
+          jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+  mcp:
+    security:
+      # Named in the OAuth metadata the MCP endpoint publishes, as the instance is an OAuth2 resource server
+      resource-uri: "http://localhost:8080/jme-deploymentlog-service/mcp"
   deploymentlog:
     documentation:
       root-url: https://confluence.example.com/pages/viewpage.action?pageId=
@@ -27,3 +38,5 @@ jeap:
       username: ""
       password: ""
       mock-jira-client: true
+    flow:
+      enabled: false

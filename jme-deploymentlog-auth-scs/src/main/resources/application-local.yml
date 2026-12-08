@@ -1,0 +1,20 @@
+server:
+  port: 8081
+  servlet:
+    context-path: "/default-oauth-mock-server"
+
+mockserver:
+  base-url: "http://localhost:${server.port}${server.servlet.context-path}"
+
+oauth-mock-data:
+  clients:
+    - client-id: "jme-deploymentlog-doc-client"
+      client-secret: "{noop}secret"
+      context: "SYS"
+      userroles:
+        - "jme_@deployment-documentation_#read"
+    # Without the docs API role: answered 403
+    - client-id: "jme-deploymentlog-no-role-client"
+      client-secret: "{noop}secret"
+      context: "SYS"
+      userroles: []

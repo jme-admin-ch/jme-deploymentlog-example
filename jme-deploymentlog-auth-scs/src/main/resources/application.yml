@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: "jme-deploymentlog-auth-scs"
+
+server:
+  servlet:
+    context-path: /${spring.application.name}
+
+jeap:
+  monitor:
+    prometheus:
+      user: "prometheus"
+      password: "{noop}secret"
+  web:
+    tls:
+      enabled: false
+
+oauth-mock-data:
+  clients:
+    # The jEAP Doc Service reading the deployment documentation from the docs API
+    - client-id: "jme-deploymentlog-doc-client"
+      client-secret: "{noop}secret"
+      context: "SYS"
+      userroles:
+        - "jme_@deployment-documentation_#read"

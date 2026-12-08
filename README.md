@@ -1,10 +1,16 @@
 # JME DeploymentLog Example
 
-This example project shows how to assemble a runnable deployment-log service using the
-[jeap-deploymentlog-service-instance](https://github.com/jeap-admin-ch/jeap-deploymentlog-service) starter.
-The starter contains all the necessary components (REST API, persistence, security) to set up a deployment-log
-service instance; this project wires it up with a minimal `pom.xml`/configuration and a PostgreSQL database,
+This example project shows how to assemble a runnable deployment-log service out of the
+[jeap-deploymentlog-service](https://github.com/jeap-admin-ch/jeap-deploymentlog-service) modules. They contain all
+the necessary components (REST API, docs API, persistence, security) to set up a deployment-log service instance;
+this project wires them up with a minimal `pom.xml`/configuration, a PostgreSQL database and an OAuth mock server,
 without any custom application code of its own.
+
+| Module                       | Content                                                                              |
+|------------------------------|--------------------------------------------------------------------------------------|
+| `jme-deploymentlog-service`  | The deployment-log service instance                                                  |
+| `jme-deploymentlog-auth-scs` | An OAuth mock server issuing the tokens of the docs API, on port 8081                |
+| `jme-deploymentlog-test`     | The integration tests, starting both services                                        |
 
 ## What this example demonstrates
 
@@ -12,7 +18,11 @@ A deployment log records, per system and environment, which component version wa
 which artifact was used — used to answer "what is running where" questions. This example shows the minimal setup
 needed to run such a service:
 
-- Depending on `jeap-deploymentlog-service-instance` to get the deployment-log REST API and persistence out of the box.
+- Depending on `jeap-deploymentlog-web` to get the deployment-log REST API and persistence out of the box.
+- Configuring the OAuth2 resource server every instance needs (`jeap.security.oauth2.resourceserver.system-name`
+  and `…authorization-server.issuer`) for the read-only
+  [docs API](https://github.com/jeap-admin-ch/jeap-deploymentlog-service/blob/master/docs/docs-api.md) the jEAP Doc
+  Service generates the deployment documentation from (see [Docs API](#docs-api)).
 - Adding the optional `jeap-deploymentlog-mcp` module to offer an [MCP](https://modelcontextprotocol.io) server, so
   AI agents can read the deployed versions and search the deployment history (see [MCP server](#mcp-server)).
 - `application.yml` configuring the service name, database schema, and enabling Swagger.
@@ -21,6 +31,8 @@ needed to run such a service:
   registering a new deployment via `PUT /api/deployment/{id}` (with basic-auth `write` credentials), then reading
   it back via `GET /api/deployment/{id}` (with basic-auth `read` credentials) and via the MCP tools
   `find_deployments`, `get_systems` and `get_components`.
+- An integration test (`DeploymentLogExampleDocIT`) that reads the docs API with a token of the OAuth mock server, as
+  the jEAP Doc Service does.
 
 ## Prerequisites
 
@@ -52,10 +64,11 @@ The project itself can be built with a simple
 
 ### Start
 
-Then the project can be started using
+Start the OAuth mock server first, the service needs its issuer to start:
 
 ```shell
-./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local --projects jme-deploymentlog-auth-scs
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local --projects jme-deploymentlog-service
 ```
 
 ### Trying it out
@@ -66,12 +79,28 @@ to explore the deployment-log API — registering a deployment (`PUT /api/deploy
 credentials with a `write` role, reading one back (`GET /api/deployment/{id}`) requires a `read` role. See
 `DeploymentLogExampleIT` for a runnable end-to-end example of both calls.
 
+## Docs API
+
+The docs API under `http://localhost:8080/jme-deploymentlog-service/docs-api` requires a bearer token with the role
+`jme_@deployment-documentation_#read`. The OAuth mock server issues one to the client `jme-deploymentlog-doc-client`:
+
+```shell
+TOKEN=$(curl -s -d grant_type=client_credentials -d client_id=jme-deploymentlog-doc-client -d client_secret=secret \
+  http://localhost:8081/default-oauth-mock-server/oauth2/token | jq -r .access_token)
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/jme-deploymentlog-service/docs-api/systems
+```
+
+Without a token the docs API answers `401`, with a token lacking the role (client
+`jme-deploymentlog-no-role-client`) `403`.
+
 ## MCP server
 
 The dependency on `jeap-deploymentlog-mcp` is all it takes: the service then also offers a Streamable HTTP MCP
 server at `http://localhost:8080/jme-deploymentlog-service/mcp` with the read-only tools `get_systems`,
 `get_components` (the components of one system), `get_deployed_version` and `find_deployments`. The MCP endpoint is
-open, it requires no authentication; the REST API keeps its basic authentication.
+open, it requires no authentication; the REST API keeps its basic authentication. As the instance is an OAuth2
+resource server, the MCP endpoint publishes its OAuth metadata, naming `jeap.mcp.security.resource-uri`, and rejects
+an invalid token.
 
 Connect an MCP client to the running service, for example:
 
