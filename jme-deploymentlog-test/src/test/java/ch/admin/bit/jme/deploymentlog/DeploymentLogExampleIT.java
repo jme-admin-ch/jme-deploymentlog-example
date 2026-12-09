@@ -26,7 +26,11 @@ class DeploymentLogExampleIT extends BootServiceSpringIntegrationTestBase {
         // The instance is an OAuth2 resource server: its issuer must be up before it starts
         startService("jme-deploymentlog-auth-scs", AUTH_BASE_URL);
         // Disable flow processing for the separately started service.
-        startService("jme-deploymentlog-service", SERVICE_BASE_URL, Map.of("jeap.deploymentlog.flow.enabled", "false"));
+        // No docs API index refresh either: it would take the lock the refreshes share in the database for half its
+        // interval (minutes) and leave it to DeploymentLogExampleDocIT, whose service could not refresh until it expires.
+        startService("jme-deploymentlog-service", SERVICE_BASE_URL, Map.of(
+                "jeap.deploymentlog.flow.enabled", "false",
+                "jeap.deploymentlog.docs-api.index-refresh-enabled", "false"));
     }
 
     @Test

@@ -141,20 +141,25 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
         registerAndCompleteDeployment();
 
         String entry = "systems.find { it.name == '%s' }".formatted(systemName);
-        JsonPath index = awaitIndexListing("/docs-api/systems", entry);
-        String currentStateUrl = index.getString(entry + ".currentState.contentUrl");
+        // The stored index can list the system before the deployment completed, with the tags of that state: the
+        // next refresh, moments later, carries those of the completed deployment
+        await().atMost(Duration.ofSeconds(60)).pollInterval(Duration.ofMillis(500)).untilAsserted(() -> {
+            JsonPath index = read("/docs-api/systems").jsonPath();
+            String currentStateUrl = index.getString(entry + ".currentState.contentUrl");
 
-        assertThat(currentStateUrl)
-                .isEqualTo("/jme-deploymentlog-service/docs-api/systems/" + systemName + "/current-state");
-        Response currentState = readContentUrl(currentStateUrl);
-        assertThat(currentState.header("ETag")).isEqualTo(index.getString(entry + ".currentState.etag"));
-        assertThat(currentState.jsonPath().getString("components[0].environments[0].version")).isEqualTo("1.2.70-5");
+            assertThat(currentStateUrl)
+                    .isEqualTo("/jme-deploymentlog-service/docs-api/systems/" + systemName + "/current-state");
+            Response currentState = readContentUrl(currentStateUrl);
+            assertThat(currentState.header("ETag")).isEqualTo(index.getString(entry + ".currentState.etag"));
+            assertThat(currentState.jsonPath().getString("components[0].environments[0].version"))
+                    .isEqualTo("1.2.70-5");
 
-        Response versionFlows = readContentUrl(index.getString(entry + ".versionFlows.contentUrl"));
-        assertThat(versionFlows.header("ETag")).isEqualTo(index.getString(entry + ".versionFlows.etag"));
-        assertThat(versionFlows.jsonPath().getString("components[0].name")).isEqualTo("TestComponent");
-        // The service runs without the version history (jeap.deploymentlog.flow.enabled: false): no versions
-        assertThat(versionFlows.jsonPath().getList("components[0].versions")).isEmpty();
+            Response versionFlows = readContentUrl(index.getString(entry + ".versionFlows.contentUrl"));
+            assertThat(versionFlows.header("ETag")).isEqualTo(index.getString(entry + ".versionFlows.etag"));
+            assertThat(versionFlows.jsonPath().getString("components[0].name")).isEqualTo("TestComponent");
+            // The service runs without the version history (jeap.deploymentlog.flow.enabled: false): no versions
+            assertThat(versionFlows.jsonPath().getList("components[0].versions")).isEmpty();
+        });
     }
 
     @Test
@@ -176,14 +181,17 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
         String deploymentId = registerAndCompleteDeployment();
 
         String entry = "projects.find { it.key == '%s' }".formatted(jiraProject);
-        JsonPath index = awaitIndexListing("/docs-api/jira-projects", entry);
-        Response issues = readContentUrl(index.getString(entry + ".contentUrl"));
+        // As for the systems index: a refresh before the deployment completed lists the project with an older tag
+        await().atMost(Duration.ofSeconds(60)).pollInterval(Duration.ofMillis(500)).untilAsserted(() -> {
+            JsonPath index = read("/docs-api/jira-projects").jsonPath();
+            Response issues = readContentUrl(index.getString(entry + ".contentUrl"));
 
-        assertThat(issues.header("ETag")).isEqualTo(index.getString(entry + ".etag"));
-        JsonPath issue = issues.jsonPath();
-        assertThat(issue.getString("issues[0].key")).isEqualTo(jiraProject + "-1");
-        assertThat(issue.getString("issues[0].status.reached")).isEqualTo("DEV");
-        assertThat(issue.getString("issues[0].latestDeployment.externalId")).isEqualTo(deploymentId);
+            assertThat(issues.header("ETag")).isEqualTo(index.getString(entry + ".etag"));
+            JsonPath issue = issues.jsonPath();
+            assertThat(issue.getString("issues[0].key")).isEqualTo(jiraProject + "-1");
+            assertThat(issue.getString("issues[0].status.reached")).isEqualTo("DEV");
+            assertThat(issue.getString("issues[0].latestDeployment.externalId")).isEqualTo(deploymentId);
+        });
     }
 
     @Test
@@ -196,14 +204,6 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
                 .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .contentType("application/problem+json");
-    }
-
-    /**
-     * The systems and Jira projects indexes list a write after their next background refresh.
-     */
-    private JsonPath awaitIndexListing(String path, String entry) {
-        return await().atMost(Duration.ofSeconds(60)).pollInterval(Duration.ofMillis(500))
-                .until(() -> read(path).jsonPath(), index -> index.get(entry) != null);
     }
 
     private Response read(String path) {
