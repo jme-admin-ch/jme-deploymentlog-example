@@ -1,8 +1,8 @@
 publiccodeYmlVersion: 0.5.0
 name: jme-deploymentlog-example
 applicationSuite: JME
-softwareVersion: 16.0.0
-releaseDate: 2026-12-08
+softwareVersion: 16.1.0
+releaseDate: 2026-12-09
 url: "https://github.com/jme-admin-ch/jme-deploymentlog-example.git"
 landingURL: "https://github.com/jme-admin-ch/jme"
 platforms:
