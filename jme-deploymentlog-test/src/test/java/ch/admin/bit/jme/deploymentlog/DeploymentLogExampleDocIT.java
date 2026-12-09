@@ -117,7 +117,7 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
         JsonPath deployment = response.jsonPath();
         String etag = response.header("ETag");
 
-        assertThat(etag).matches("\"sha256:[0-9a-f]{64}\"").isEqualTo(deployment.getString("etag"));
+        assertThat(etag).matches("\"sha256:[0-9a-f]{64}\"").isEqualTo(headerOf(deployment.getString("etag")));
         assertThat(response.header("Cache-Control")).isEqualTo("no-cache");
         assertThat(deployment.getString("system")).isEqualTo(systemName);
         assertThat(deployment.getString("component")).isEqualTo("TestComponent");
@@ -150,12 +150,12 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
             assertThat(currentStateUrl)
                     .isEqualTo("/jme-deploymentlog-service/docs-api/systems/" + systemName + "/current-state");
             Response currentState = readContentUrl(currentStateUrl);
-            assertThat(currentState.header("ETag")).isEqualTo(index.getString(entry + ".currentState.etag"));
+            assertThat(currentState.header("ETag")).isEqualTo(headerOf(index.getString(entry + ".currentState.etag")));
             assertThat(currentState.jsonPath().getString("components[0].environments[0].version"))
                     .isEqualTo("1.2.70-5");
 
             Response versionFlows = readContentUrl(index.getString(entry + ".versionFlows.contentUrl"));
-            assertThat(versionFlows.header("ETag")).isEqualTo(index.getString(entry + ".versionFlows.etag"));
+            assertThat(versionFlows.header("ETag")).isEqualTo(headerOf(index.getString(entry + ".versionFlows.etag")));
             assertThat(versionFlows.jsonPath().getString("components[0].name")).isEqualTo("TestComponent");
             // The service runs without the version history (jeap.deploymentlog.flow.enabled: false): no versions
             assertThat(versionFlows.jsonPath().getList("components[0].versions")).isEmpty();
@@ -171,7 +171,7 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
         await().atMost(Duration.ofSeconds(60)).pollInterval(Duration.ofMillis(500)).untilAsserted(() -> {
             JsonPath index = read("/docs-api/deployment-days?from=" + DAY).jsonPath();
             Response day = readContentUrl(index.getString(entry + ".contentUrl"));
-            assertThat(day.header("ETag")).isEqualTo(index.getString(entry + ".etag"));
+            assertThat(day.header("ETag")).isEqualTo(headerOf(index.getString(entry + ".etag")));
             assertThat(day.jsonPath().getList("deployments.externalId", String.class)).contains(deploymentId);
         });
     }
@@ -186,7 +186,7 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
             JsonPath index = read("/docs-api/jira-projects").jsonPath();
             Response issues = readContentUrl(index.getString(entry + ".contentUrl"));
 
-            assertThat(issues.header("ETag")).isEqualTo(index.getString(entry + ".etag"));
+            assertThat(issues.header("ETag")).isEqualTo(headerOf(index.getString(entry + ".etag")));
             JsonPath issue = issues.jsonPath();
             assertThat(issue.getString("issues[0].key")).isEqualTo(jiraProject + "-1");
             assertThat(issue.getString("issues[0].status.reached")).isEqualTo("DEV");
@@ -280,5 +280,12 @@ class DeploymentLogExampleDocIT extends BootServiceSpringIntegrationTestBase {
                 .then()
                 .statusCode(HttpStatus.OK.value());
         return deploymentId;
+    }
+
+    /**
+     * The bodies list an entity tag without the quotes of the {@code ETag} header.
+     */
+    private static String headerOf(String entityTag) {
+        return "\"" + entityTag + "\"";
     }
 }
